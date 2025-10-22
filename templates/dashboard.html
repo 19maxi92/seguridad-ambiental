@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Seguridad Ambiental</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Dashboard de Documentos</h1>
+
+    <div style="width: 50%; margin: auto;">
+        <canvas id="tipoChart"></canvas>
+    </div>
+
+    <div style="width: 50%; margin: auto; margin-top: 50px;">
+        <canvas id="ubicacionChart"></canvas>
+    </div>
+
+    <p style="text-align:center; margin-top: 30px;"><a href="/">Volver a documentos</a></p>
+	
+	<h2>Buscador avanzado</h2>
+<form method="get" action="/dashboard" style="text-align:center; margin-bottom:20px;">
+    <label>Ubicación:</label>
+    <select name="ubicacion">
+        <option value="Todos">Todos</option>
+        <option value="LP">La Plata</option>
+        <option value="MDQ">Mar del Plata</option>
+    </select>
+
+    <label>Tipo:</label>
+    <select name="tipo">
+        <option value="Todos">Todos</option>
+        <option value="PG">PG</option>
+        <option value="RG">RG</option>
+    </select>
+
+    <label>Desde:</label>
+    <input type="date" name="desde">
+
+    <label>Hasta:</label>
+    <input type="date" name="hasta">
+
+    <button type="submit">Filtrar</button>
+</form>
+
+	
+	<h2>Documentos próximos a revisión (30 días)</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Nº Doc.</th>
+            <th>Título</th>
+            <th>Fecha</th>
+            <th>Ubicación</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doc in proximos_dict %}
+        <tr>
+            <td>{{ doc['NumDoc'] }}</td>
+             <td><a href="/detalle/{{ doc['NumDoc'] }}">{{ doc['Titulo'] }}</a></td>
+            <td>{{ doc['Fecha'] }}</td>
+            <td>{{ doc['Ubicacion'] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Última actualización por planta</h2>
+<ul>
+    {% for ubic, fecha in ultimas_str.items() %}
+    <li>{{ ubic }}: {{ fecha }}</li>
+    {% endfor %}
+</ul>
+
+<p><a href="/dashboard">Volver al Dashboard</a></p>
+    <script>
+        const tipoData = {{ tipo_counts | safe }};
+        const ubicacionData = {{ ubicacion_counts | safe }};
+
+        const ctxTipo = document.getElementById('tipoChart').getContext('2d');
+        new Chart(ctxTipo, {
+            type: 'pie',
+            data: {
+                labels: Object.keys(tipoData),
+                datasets: [{
+                    label: 'Documentos por Tipo',
+                    data: Object.values(tipoData),
+                    backgroundColor: ['#4CAF50','#2196F3']
+                }]
+            }
+        });
+
+        const ctxUbic = document.getElementById('ubicacionChart').getContext('2d');
+        new Chart(ctxUbic, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(ubicacionData),
+                datasets: [{
+                    label: 'Documentos por Ubicación',
+                    data: Object.values(ubicacionData),
+                    backgroundColor: ['#FF9800','#9C27B0']
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

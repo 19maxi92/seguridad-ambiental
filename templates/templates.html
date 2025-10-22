@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle {{ doc['Titulo'] }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Detalle: {{ doc['Titulo'] }}</h1>
+    <p><strong>Nº Doc:</strong> {{ doc['NumDoc'] }}</p>
+    <p><strong>Rev:</strong> {{ doc['Rev'] }}</p>
+    <p><strong>Fecha:</strong> {{ doc['Fecha'] }}</p>
+    <p><strong>Ubicación:</strong> {{ doc['Ubicacion'] }}</p>
+    <p><strong>Tipo:</strong> {{ doc['Tipo'] }}</p>
+
+    <h2>Registros asociados</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Registro</th>
+                <th>Descripción</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in registros %}
+            <tr>
+                <td>{{ reg['Registro'] }}</td>
+                <td>{{ reg['Descripción'] }}</td>
+                <td>{{ reg['Fecha'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="/">Volver a documentos</a></p>
+</body>
+</html>

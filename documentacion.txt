@@ -1,0 +1,84 @@
+===================================================
+PROYECTO: Seguridad Ambiental - Autosiglo
+===================================================
+
+1. OBJETIVO:
+------------
+Crear un tablero interno para visualizar y consultar documentos y registros ambientales 
+de las plantas de La Plata (LP) y Mar del Plata (MDQ). 
+El proyecto permite:
+- Visualizar documentos PG y RG.
+- Filtrar por ubicación y tipo de documento.
+- Buscar por título.
+- Futuro: consultar registros asociados, dashboards y control de usuarios.
+
+2. ESTRUCTURA DE CARPETAS:
+--------------------------
+D:\trabajo\seguridad-ambiental\
+│
+├── app.py                -> App principal en Flask
+├── database/             -> CSV/Excel con datos
+│   ├── documentos.csv    -> Tabla principal de documentos
+│   ├── residuos_lp.csv   -> Registros específicos LP
+│   └── residuos_mdq.csv  -> Registros específicos MDQ
+├── templates/
+│   └── index.html
+├── static/
+│   ├── style.css
+│   └── script.js
+├── documentacion.txt     -> Este archivo
+└── README.md             -> GitHub info resumida
+
+3. REQUISITOS:
+---------------
+- Python 3.10+
+- Flask
+- Pandas
+- (Opcional) DataTables o Bootstrap para mejorar tablas
+
+4. FLUJO ACTUAL DE LA APP:
+--------------------------
+1. Se carga 'documentos.csv' al iniciar la app.
+2. Página principal (index.html):
+   - Tabla con todos los documentos
+   - Filtros: Ubicación (LP/MDQ/Todos), Tipo (PG/RG/Todos)
+   - Búsqueda por título
+3. Próximamente:
+   - Click en documento -> detalle registros asociados
+   - Dashboard con gráficos
+   - Control de usuarios
+
+5. GUÍA DE USO:
+----------------
+- Para agregar documento nuevo: actualizar 'documentos.csv'.
+- Para agregar registros asociados: crear CSV específico en 'database/' y linkearlo en app.py.
+- Los cambios deben reflejarse en Git con commit descriptivo.
+- Para correr localmente:
+   1. Activar virtualenv
+   2. Instalar dependencias: pip install flask pandas
+   3. Ejecutar: python app.py
+   4. Abrir: http://127.0.0.1:5000/
+
+6. TAREAS ACTUALES Y PENDIENTES:
+---------------------------------
+- [x] Crear estructura inicial de carpetas y archivos
+- [x] Crear CSV de documentos ejemplo
+- [x] App Flask básica con filtros y búsqueda
+- [ ] Página de detalle por documento con registros asociados
+- [ ] Dashboard visual con gráficos
+- [ ] Control de usuarios (lectura/escritura)
+- [ ] Despliegue en servidor interno
+
+7. CONVENCIONES DE GIT:
+------------------------
+- Rama principal: main
+- Rama de desarrollo: dev
+- Commits frecuentes y descriptivos
+- Pull request para cambios grandes
+
+8. NOTAS IMPORTANTES:
+---------------------
+- Documentos divididos por planta: LP y MDQ
+- Tipos de documentos: PG (Procedimientos Generales), RG (Registros)
+- Mantener consistencia en nombres de archivos CSV
+- Futuras versiones: validaciones de datos, backups automáticos

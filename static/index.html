@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Seguridad Ambiental</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Tablero de Documentos - Seguridad Ambiental</h1>
+    <td><a href="/detalle/{{ doc['NumDoc'] }}">{{ doc['Titulo'] }}</a></td>
+	<p style="text-align:center; margin-bottom:20px;">
+    <a href="/dashboard" style="padding:10px 20px; background-color:#2196F3; color:white; text-decoration:none; border-radius:5px;">Ver Dashboard</a>
+</p>
+
+
+    <form method="get">
+        <label>Ubicación:</label>
+        <select name="ubicacion">
+            <option value="Todos">Todos</option>
+            <option value="LP">La Plata</option>
+            <option value="MDQ">Mar del Plata</option>
+        </select>
+
+        <label>Tipo:</label>
+        <select name="tipo">
+            <option value="Todos">Todos</option>
+            <option value="PG">PG</option>
+            <option value="RG">RG</option>
+        </select>
+
+        <label>Buscar:</label>
+        <input type="text" name="search" placeholder="Título...">
+
+        <button type="submit">Filtrar</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nº Doc.</th>
+                <th>Título</th>
+                <th>Rev.</th>
+                <th>Fecha</th>
+                <th>Ubicación</th>
+                <th>Tipo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doc in documentos %}
+            <tr>
+                <td>{{ doc['NumDoc'] }}</td>
+                <td>{{ doc['Titulo'] }}</td>
+                <td>{{ doc['Rev'] }}</td>
+                <td>{{ doc['Fecha'] }}</td>
+                <td>{{ doc['Ubicacion'] }}</td>
+                <td>{{ doc['Tipo'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
